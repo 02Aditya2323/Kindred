@@ -3,10 +3,14 @@
 - [x] Seeded simulation, deterministic snapshots and four analytical windows.
 - [x] Interactive atlas, sortable directory, category comparison, asset and cluster profiles.
 - [x] Portfolio overlap, snapshot Q&A, validation and receipts views.
-- [x] Initial CMC client, probe command, cache, credit guard and source switching.
-- [ ] Run authenticated probe and document real access limits, observed credits and evidence.
-- [ ] Run real ingestion, audit history and taxonomy coverage, and review exclusions.
-- [ ] Complete real-data feature and algorithm comparisons. Review robustness and finalize findings.
-- [ ] Verify successful live refresh and degraded behavior with actual endpoint responses.
+- [x] CMC client, probe command, cache, credit guard and source switching.
+- [x] Authenticated probe. Plan: 15,000 credits a month, 50 requests a minute. `/v5/.../ohlcv/historical` returns at most 365 daily candles.
+- [x] Real ingestion as of 2026-12-07: 325 assets, 60 categories, about 1,500 credits.
+- [x] Taxonomy kinds (sector, ecosystem, backer) and noise-tag filtering.
+- [x] Modular pipeline and app (`docs/ARCHITECTURE.md`).
+- [x] LLM tool-calling Ask with keyword fallback.
+- [x] Live refresh verified against real responses.
+- [ ] UI redesign.
+- [ ] Shorter windows have weak cluster stability on real data (90D ARI 0.39). Consider soft membership or factor-based peers.
 - [ ] Confirm terms for publishing the derived snapshot and response excerpts before public deployment.
-- [ ] Optional follow-ons: provider-backed Q&A, migration, and exports.
+- [ ] Deployment.

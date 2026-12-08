@@ -1,6 +1,6 @@
 # CoinMarketCap endpoints
 
-The API reference was checked against the ingestion code. No authenticated request has been made. Status, plan coverage, credit counts and limits must come from the authorized probe.
+Verified with the authenticated key on 2026-12-08: plan limit 15,000 credits a month and 50 requests a minute. `/v5/cryptocurrency/ohlcv/historical` returned 403 for `count=366` and 200 for `count=365`, at 4 credits per asset. `/v2/cryptocurrency/ohlcv/historical` is not on this plan (error 1006). The full ingestion made 392 requests for 1,454 credits. The category membership endpoint is no longer used for ingestion; listing tags give the same membership.
 
 | Endpoint | Purpose | Documented expectation |
 | --- | --- | --- |

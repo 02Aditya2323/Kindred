@@ -46,6 +46,6 @@ Next.js uses the generated CMC snapshot on the next build if it passes the data 
 
 ## Research status
 
-The checked-in snapshot is simulated. It exercises all four windows and contains no real API receipts or empirical market findings. CMC ingestion, real-data model selection, market findings, and a deployment have yet to be verified. The Ask tab uses deterministic snapshot queries in keyword mode.
+The checked-in CMC snapshot covers 325 assets and 60 categories, with daily closes to 2026-12-07 (1,454 credits). The app uses it whenever `public/data/cmc.json` exists; otherwise it runs on the seeded simulation. The Ask tab calls snapshot tools through an LLM when `LLM_API_KEY` is set, and falls back to a keyword router otherwise. See [architecture](docs/ARCHITECTURE.md).
 
 See [decisions](docs/DECISIONS.md) and [remaining work](docs/TASKS.md). Kindred provides historical analysis only.
