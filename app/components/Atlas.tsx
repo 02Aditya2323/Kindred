@@ -89,7 +89,7 @@ export default function Atlas({ panel, coins, selected, matches, mode, onSelect,
     const peerIds=new Set(selected?.peers.map(([id])=>id));
     for(const {p} of map) {
       const target=matches&&!matches.has(p.id)?.08:active&&!peerIds.has(p.id)&&active.p.id!==p.id?.32:.92;
-      const now0=alpha.current.get(p.id)??0;
+      const now0=alpha.current.get(p.id)??target;
       const next=reduced?target:now0+(target-now0)*.16;
       if(Math.abs(next-target)>.005) moving=true;
       alpha.current.set(p.id,next);
@@ -147,7 +147,9 @@ export default function Atlas({ panel, coins, selected, matches, mode, onSelect,
       if(mode==="Market cap") color=`hsl(199 85% ${Math.min(82,Math.max(32,(Math.log10(Math.max(coin?.cap||1,1))-6)*9+28))}%)`;
       const a=alpha.current.get(p.id)??.9;
       ctx.globalAlpha=a;ctx.fillStyle=color;
-      marker(ctx,x,y,r,p.cluster);ctx.fill();
+      const big=mini&&matches?.has(p.id);
+      marker(ctx,x,y,big?r*1.7+1:r,p.cluster);ctx.fill();
+      if(big){ctx.strokeStyle="#ffffff";ctx.globalAlpha=.7;ctx.stroke();}
       if(p.cluster===7){ctx.beginPath();ctx.arc(x,y,r*.43,0,Math.PI*2);ctx.fillStyle="#0a0d12";ctx.fill();}
       const visible=!matches||matches.has(p.id);
       if((active?.p.id===p.id||hover?.id===p.id)&&visible) {
@@ -181,7 +183,9 @@ export default function Atlas({ panel, coins, selected, matches, mode, onSelect,
   },[panel,kick]);
 
   useEffect(()=>{kick();},[coins,selected,matches,mode,mini,showHulls,view,hover,dim,kick]);
-  useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
+  // Reset the handle on unmount: React's dev double-mount would otherwise leave a stale id
+  // that makes kick() think a frame is queued, and the map would never draw.
+  useEffect(()=>()=>{cancelAnimationFrame(raf.current);raf.current=0;},[]);
 
   useEffect(()=>{
     const el=region.current;
