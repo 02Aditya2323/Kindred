@@ -3,6 +3,7 @@
 import { Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Atlas, { shapes } from "../components/Atlas";
+import CountUp from "../components/CountUp";
 import { loadSeries } from "../lib/data";
 import { percent, signed } from "../lib/format";
 import { analyse } from "../lib/portfolio";
@@ -41,7 +42,7 @@ export default function Portfolio({panel,coins,source,select}:{panel:Panel;coins
   </section><section className="surface category-detail"><div className="section-title"><h2>Exposure and overlap</h2></div>
     {!holdings.length ? <p className="notice">Choose holdings or a preset to calculate exposure.</p>:<>
       <div className="bets"><span className="eyebrow">EFFECTIVE INDEPENDENT BETS</span>
-        <strong>{status?"—":series?(bets?bets.toFixed(2):"—"):"…"}</strong><span className="muted">of {holdings.length} holdings</span>
+        <strong>{status?"—":series?(bets?<CountUp value={bets} digits={2} ms={700}/>:"—"):"…"}</strong><span className="muted">of {holdings.length} holdings</span>
         {status&&<p role="status" className="muted">{status}</p>}</div>
       <Atlas panel={panel} coins={coins} selected={undefined} matches={new Set(holdings.map(h=>h.id))} mode="Cluster" onSelect={select} mini/>
       <h3>Cluster exposure</h3><div className="stack">{exposure.map((n,i)=>n>0&&<span key={i} title={panel.clusters[i].name+": "+percent(n)} style={{flex:n,background:panel.clusters[i].color}}/>)}</div>
