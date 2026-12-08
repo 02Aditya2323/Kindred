@@ -210,5 +210,6 @@ def ingest(limit, refresh, probe, as_of=None):
         if np.max(np.abs(np.diff(np.log(values)))) > np.log(10):
             coin["flags"].append("Suspect daily move")
     kinds = taxonomy.assign(coins, tag_sets, taxonomy.names(definitions), CATEGORY_MIN_MEMBERS, CATEGORY_MAX_TESTED)
-    return coins, prices, dict(source="cmc", asOf=end.isoformat(), exclusions=exclusions, categoryKinds=kinds,
+    about = {name: text for name, text in taxonomy.descriptions(definitions).items() if name in kinds}
+    return coins, prices, dict(source="cmc", asOf=end.isoformat(), exclusions=exclusions, categoryKinds=kinds, categoryInfo=about,
                                receipts=list(client.receipts.values()), regime=regime(client))

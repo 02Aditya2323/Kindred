@@ -60,6 +60,12 @@ def names(definitions):
     return lookup
 
 
+def descriptions(definitions):
+    """CMC's own one-paragraph description for each category name."""
+    return {item["name"]: item["description"].strip() for item in definitions
+            if item.get("name") and isinstance(item.get("description"), str) and item["description"].strip()}
+
+
 def display(slug, lookup):
     if slug in lookup:
         return lookup[slug]
