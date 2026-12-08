@@ -27,7 +27,7 @@ Open [Kindred locally](http://localhost:3000). Optional server-side keys go in `
 
 The app runs from the checked-in snapshot in `public/data`. No Python or database is needed at runtime.
 
-- **Railway:** `railway.json` is included. Set `CMC_API_KEY` and `LLM_API_KEY` as service variables. `next start` reads `PORT`.
+- **Railway:** `railway.json` builds the `Dockerfile` (Node 22, no Python). Set `CMC_API_KEY` and `LLM_API_KEY` as service variables. `next start` reads `PORT`.
 - **Vercel:** import the repo. Set the same two variables.
 
 ## Data flow

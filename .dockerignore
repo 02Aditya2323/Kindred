@@ -1,0 +1,14 @@
+.git
+.github
+.next
+.venv
+node_modules
+data
+tests
+pipeline
+docs
+**/__pycache__
+.pytest_cache
+*.tsbuildinfo
+.env*
+!.env.example
