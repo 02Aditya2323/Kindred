@@ -14,14 +14,14 @@
 | Note on what the API made possible and where it got in the way | [API_FEEDBACK.md](API_FEEDBACK.md) |
 | One track selected | Data and Visualisation |
 
-## Judging criteria
+## Judging criteria (Data and Visualisation track, from the DoraHacks Tracks tab)
 
 | Criterion | Weight | Evidence |
 | --- | --- | --- |
 | Does it work | 30 | Real CMC snapshot: 325 assets, 60 categories, 4 windows. Live refresh and LLM Ask work against real services. Typecheck, build, 12 Node tests and 11 Python tests run in CI (`.github/workflows/checks.yml`). |
-| Usefulness to a real person | 25 | Tells an investor whether a sector tag means anything before they "diversify" across it. Portfolio X-ray turns a basket into a number of truly separate bets. Every category explains itself with CMC's own description and example coins. |
+| Does it reveal something genuinely non-obvious | 25 | 27 of 60 CMC categories move like a random pick: AI & Big Data (−0.003 lift), DeFi, Layer 1, DePIN, RWA. Animal Memes moves 3.4× tighter than chance. Verdicts repeat across 30/90/180/360-day windows. Also useful: it tells an investor whether a sector tag means anything before they "diversify" across it. Portfolio X-ray turns a basket into a number of truly separate bets. Every category explains itself with CMC's own description and example coins. |
 | Interesting use of the API | 20 | Uses CMC's taxonomy as the hypothesis and CMC's OHLCV history as the test. Removes Bitcoin's pull, then compares each category with 399 random groups of the same size mix, corrected for 60 tests. Fear & Greed, dominance and CMC100 give live context. |
-| Code quality and documentation | 15 | Modular pipeline (`pipeline/`, one job per module, constants in `config.py`), typed snapshot contract (`app/lib/types.ts`), shared tools for UI and AI (`app/lib/query.ts`), strict TypeScript with no unused code, tests for statistics, taxonomy, tools, portfolio math and security checks. Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [CMC_API.md](CMC_API.md), [API_FEEDBACK.md](API_FEEDBACK.md). |
+| Craft and clarity of the output | 15 | Modular pipeline (`pipeline/`, one job per module, constants in `config.py`), typed snapshot contract (`app/lib/types.ts`), shared tools for UI and AI (`app/lib/query.ts`), strict TypeScript with no unused code, an animated real-data hero, a morphing atlas, plain-English verdicts with CMC's own category descriptions, tests for statistics, taxonomy, tools, portfolio math and security checks. Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [CMC_API.md](CMC_API.md), [API_FEEDBACK.md](API_FEEDBACK.md). |
 | Presentation | 10 | Landing page animates the method on real data; animated atlas; demo script below. |
 
 ## Demo video script (about 2.5 minutes)
