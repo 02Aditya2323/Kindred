@@ -10,7 +10,9 @@
 - [x] Modular pipeline and app (`docs/ARCHITECTURE.md`).
 - [x] LLM tool-calling Ask with keyword fallback.
 - [x] Live refresh verified against real responses.
-- [ ] UI redesign.
+- [x] Landing page with real-data method animation; product shell at `/explore`.
+- [x] Animated atlas: fly-in, window morph, peer links, filter fades.
+- [x] Railway config and Node engine pin.
 - [ ] Shorter windows have weak cluster stability on real data (90D ARI 0.39). Consider soft membership or factor-based peers.
 - [ ] Confirm terms for publishing the derived snapshot and response excerpts before public deployment.
-- [ ] Deployment.
+- [ ] Deploy (needs the owner's Railway or Vercel account and keys).
