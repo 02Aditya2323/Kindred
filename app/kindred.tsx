@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, BookOpen, Crosshair, FlaskConical, List, Network, RefreshCw, Search } from "lucide-react";
+import { BookOpen, Compass, FileCheck2, FlaskConical, Layers3, MessageSquareText, Network, PieChart, RefreshCw, Ruler, Search } from "lucide-react";
+import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { WindowPicker } from "./components/common";
 import { loadSnapshot, panelFor } from "./lib/data";
@@ -22,7 +23,9 @@ const TITLES:Record<View,[string,string]> = {
   receipts:["Receipts","Inspect the CoinMarketCap requests behind the snapshot."],
   method:["Method","Review how Kindred measures behavior and checks its results."],
 };
-const TAB_NAMES:Record<View,string> = {map:"Map",labels:"Labels vs Behavior",portfolio:"Portfolio X-ray",ask:"Ask",receipts:"Receipts",method:"Method"};
+const TAB_NAMES:Record<View,string> = {map:"Atlas",labels:"Labels vs Behavior",portfolio:"Portfolio X-ray",ask:"Ask Kindred",receipts:"Receipts",method:"Method"};
+const ICONS:Record<View,typeof Compass> = {map:Compass,labels:Layers3,portfolio:PieChart,ask:MessageSquareText,receipts:FileCheck2,method:Ruler};
+const EYEBROWS:Record<View,string> = {map:"BEHAVIOR",labels:"TAXONOMY TEST",portfolio:"DIVERSIFICATION",ask:"AI ANALYST",receipts:"EVIDENCE",method:"METHOD"};
 
 function useLive() {
   const [live,setLive]=useState<Live|null>(null);
@@ -94,57 +97,49 @@ export default function Kindred({source}:{source:"demo"|"cmc"}) {
   const submitSearch=(e:FormEvent)=>{e.preventDefault();if(searchResults[0])select(searchResults[0].id);};
   const [title,subtitle]=TITLES[state.view];
 
-  return <>
-    <header className="masthead">
-      <button className="brand" onClick={()=>update({view:"map",coin:undefined,category:"",cluster:undefined,size:"all",move:"all"})}><span className="brand-icon"><Network size={20}/></span><span>kindred<small>MARKET STRUCTURE</small></span></button>
-      <nav aria-label="Primary">{VIEWS.map(view=><button key={view} aria-current={state.view===view?"page":undefined} onClick={()=>update({view,coin:undefined})}>{TAB_NAMES[view]}</button>)}</nav>
-      <div className="header-tools">
-        <form className="search" onSubmit={submitSearch}><Search size={15}/>
-          <input ref={search} type="search" aria-label="Search assets" placeholder="Find asset…" value={query}
-            onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setSearchOpen(true);}}/>
-          <kbd>/</kbd>
-          {searchOpen&&query.trim()&&<div className="search-pop">
-            {searchResults.length?searchResults.map(coin=><button key={coin.id} type="button" onClick={()=>select(coin.id)}><b>{coin.symbol}</b> <span>{coin.name}</span></button>):<span className="muted">No assets found</span>}
-          </div>}
-        </form>
-        <span className="status-chip"><i/> {demo?"DEMO DATA":market.live?"LIVE OVERLAY":"CMC SNAPSHOT"}</span>
+  return <div className="shell">
+    <aside className="sidebar" aria-label="Kindred">
+      <Link href="/" className="brand"><span className="brand-icon"><Network size={18}/></span><span>kindred<small>MARKET STRUCTURE</small></span></Link>
+      <nav aria-label="Primary">{VIEWS.map(view=>{const Icon=ICONS[view];return <button key={view} aria-current={state.view===view?"page":undefined} onClick={()=>update({view,coin:undefined})}><Icon size={16}/><span>{TAB_NAMES[view]}</span></button>;})}</nav>
+      <div className="regime-card" aria-label="Market context">
+        <span className="eyebrow">MARKET CONTEXT</span>
+        <div><span>Fear &amp; Greed</span><b>{regime?.fear??"—"}</b></div>
+        <div><span>BTC dominance</span><b>{regime?.dominance==null?"—":regime.dominance.toFixed(1)+"%"}</b></div>
+        <div><span>CMC100 24h</span><b className={(regime?.indexMove??0)<0?"neg":"pos"}>{regime?.indexMove==null?"—":signed(regime.indexMove)+"%"}</b></div>
+        <button className="ghost small" onClick={market.refresh} disabled={market.busy||demo}><RefreshCw size={13} className={market.busy?"spin":undefined}/> {market.live?`Live · ${new Date(market.live.asOf).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`:"Refresh live"}</button>
+        {market.live?.credits!=null&&<small className="muted">{market.live.credits.toLocaleString()} CMC credits left</small>}
       </div>
-    </header>
-    <div className="regime">
-      <div><span>FEAR &amp; GREED</span><b>{regime?.fear??"—"}</b></div>
-      <div><span>BTC DOMINANCE</span><b>{regime?.dominance==null?"—":regime.dominance.toFixed(1)+"%"}</b></div>
-      <div><span>CMC100 24H</span><b>{regime?.indexMove==null?"—":signed(regime.indexMove)+"%"}</b></div>
-      <div className="regime-right"><span>AS OF</span><b>{market.live?.asOf.slice(0,10)||data.meta.asOf} UTC</b>
-        {market.live?.credits!=null&&<b>{market.live.credits.toLocaleString()} credits</b>}
-        <button className="icon-btn" aria-label="Refresh CMC market data" title="Refresh CMC market data" onClick={market.refresh} disabled={market.busy||demo}><RefreshCw size={14}/></button>
-      </div>
+    </aside>
+    <div className="main">
+      <header className="topbar">
+        <div className="page-title"><span className="eyebrow">{EYEBROWS[state.view]}</span><h1>{title}</h1><p>{subtitle}</p></div>
+        <div className="header-tools">
+          <WindowPicker windows={data.meta.windows} days={panel.days} onChange={selectWindow}/>
+          <form className="search" onSubmit={submitSearch}><Search size={15}/>
+            <input ref={search} type="search" aria-label="Search assets" placeholder="Find an asset" value={query}
+              onFocus={()=>setSearchOpen(true)} onBlur={()=>window.setTimeout(()=>setSearchOpen(false),150)} onChange={e=>{setQuery(e.target.value);setSearchOpen(true);}}/>
+            <kbd>/</kbd>
+            {searchOpen&&query.trim()&&<div className="search-pop">
+              {searchResults.length?searchResults.map(coin=><button key={coin.id} type="button" onClick={()=>select(coin.id)}><b>{coin.symbol}</b> <span>{coin.name}</span></button>):<span className="muted">No assets found</span>}
+            </div>}
+          </form>
+          <span className={demo?"status-chip demo":"status-chip"}><i/> {demo?"DEMO DATA":market.live?"LIVE":"CMC · "+data.meta.asOf}</span>
+        </div>
+      </header>
+      <main className="desk">
+        {demo ? <div className="source-note"><FlaskConical size={15}/><p><b>Simulation mode</b> · Prices, labels and findings are synthetic.</p></div>
+          : market.message&&<div className="source-note" role="status"><FlaskConical size={15}/><p><b>Snapshot mode</b> · {market.message}</p></div>}
+        {panel.validation.stability<0.6&&(state.view==="map"||state.view==="portfolio")&&<div className="source-note warn" role="note"><FlaskConical size={15}/><p><b>{panel.days}-day clusters are less stable</b> · resample agreement {panel.validation.stability.toFixed(2)}. Category verdicts and peers stay reliable. The 360-day view is the steadiest.</p></div>}
+        {state.view==="map"&&<MapView data={data} panel={panel} coins={coins} state={state} update={update} select={select}
+          close={close} openCategory={openCategory} selectWindow={selectWindow}/>}
+        {state.view==="labels"&&<Labels panel={panel} coins={coins} category={activeCategory} setCategory={name=>update({category:name})} onCoin={select}
+          openMap={()=>update({category:activeCategory?.name||panel.categories[0]?.name||"",cluster:undefined,size:"all",move:"all",view:"map"})}/>}
+        {state.view==="portfolio"&&<Portfolio key={panel.days} panel={panel} coins={coins} source={data.meta.source} select={select}/>}
+        {state.view==="ask"&&<Ask days={panel.days} openCategory={openCategory} openCluster={openCluster} select={select}/>}
+        {state.view==="receipts"&&<Receipts data={data} attempts={market.receipts}/>}
+        {state.view==="method"&&<Method data={data} panel={panel}/>}
+      </main>
+      <footer><span><BookOpen size={14}/> Kindred</span><span>{demo?"Synthetic demonstration.":`CoinMarketCap data to ${data.meta.asOf}.`} Historical analysis only. Not investment advice.</span></footer>
     </div>
-    <main className="desk">
-      <div className="intro">
-        <div><div className="eyebrow section-label"><Crosshair size={14}/> {state.view==="map"?"BEHAVIORAL RESEARCH":state.view==="labels"?"TAXONOMY RESEARCH":"KINDRED RESEARCH"}</div>
-          <h1>{title}</h1><p>{subtitle}</p>
-        </div>
-        <div className="intro-actions">
-          {state.view==="map"&&<div className="view-toggle" aria-label="Atlas view">
-            <button aria-pressed={!state.list} onClick={()=>update({list:false})}><Network size={15}/> Atlas</button>
-            <button aria-pressed={state.list} onClick={()=>update({list:true})}><List size={16}/> List</button>
-          </div>}
-          <button className="action" onClick={()=>update({view:state.view==="map"?"labels":"map"})}>{state.view==="map"?"Compare labels":"Open atlas"}<ArrowUpRight size={16}/></button>
-        </div>
-      </div>
-      {demo ? <div className="source-note"><FlaskConical size={15}/><p><b>Simulation mode</b> · Prices, labels and findings are synthetic.</p></div>
-        : market.message&&<div className="source-note" role="status"><FlaskConical size={15}/><p><b>Snapshot mode</b> · {market.message}</p></div>}
-      {state.view==="map"&&<MapView data={data} panel={panel} coins={coins} state={state} update={update} select={select}
-        close={close} openCategory={openCategory} selectWindow={selectWindow}/>}
-      {state.view!=="map"&&<div className="secondary-window"><span className="eyebrow">HISTORY WINDOW</span>
-        <WindowPicker windows={data.meta.windows} days={panel.days} onChange={selectWindow}/></div>}
-      {state.view==="labels"&&<Labels panel={panel} coins={coins} category={activeCategory} setCategory={name=>update({category:name})} onCoin={select}
-        openMap={()=>update({category:activeCategory?.name||panel.categories[0]?.name||"",cluster:undefined,size:"all",move:"all",view:"map"})}/>}
-      {state.view==="portfolio"&&<Portfolio key={panel.days} panel={panel} coins={coins} source={data.meta.source} select={select}/>}
-      {state.view==="ask"&&<Ask days={panel.days} openCategory={openCategory} openCluster={openCluster} select={select}/>}
-      {state.view==="receipts"&&<Receipts data={data} attempts={market.receipts}/>}
-      {state.view==="method"&&<Method data={data} panel={panel}/>}
-    </main>
-    <footer><span><BookOpen size={14}/> Kindred Research</span><span>{demo?"Synthetic demonstration.":"Computed from CoinMarketCap data."} Historical analysis only. Not investment advice.</span></footer>
-  </>;
+  </div>;
 }

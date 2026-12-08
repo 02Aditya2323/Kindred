@@ -76,7 +76,7 @@ export default function Atlas({ panel, coins, selected, matches, mode, onSelect,
     });
     coords.current=map;
     ctx.lineWidth=1;
-    ctx.font="10px ui-monospace, monospace";
+    ctx.font="10px 'SF Mono',Menlo,monospace";
     if (showHulls && mode==="Cluster") for(const group of panel.clusters) {
       const cluster=map.filter(item=>item.p.cluster===group.id);
       const [cx,cy]=xy(group.x,group.y);
@@ -115,14 +115,14 @@ export default function Atlas({ panel, coins, selected, matches, mode, onSelect,
       marker(ctx,x,y,r,p.cluster);
       ctx.fill();
       if(p.cluster===7) {
-        ctx.beginPath();ctx.arc(x,y,r*.43,0,Math.PI*2);ctx.fillStyle="#161c14";ctx.fill();
+        ctx.beginPath();ctx.arc(x,y,r*.43,0,Math.PI*2);ctx.fillStyle="#0a0d12";ctx.fill();
       }
       if ((active?.p.id===p.id || hover?.point.id===p.id) && visible) {
-        ctx.globalAlpha=1;ctx.strokeStyle="#f3f8e8";ctx.beginPath();ctx.arc(x,y,r+4,0,Math.PI*2);ctx.stroke();
+        ctx.globalAlpha=1;ctx.strokeStyle="#ffffff";ctx.beginPath();ctx.arc(x,y,r+4,0,Math.PI*2);ctx.stroke();
       }
       if(!mini && visible && ((coin?.rank||999)<=7 || p.id===active?.p.id)) {
         ctx.globalAlpha=.98;
-        ctx.fillStyle="#e5e8de";ctx.strokeStyle="#111310";ctx.lineWidth=3;
+        ctx.fillStyle="#e9edf3";ctx.strokeStyle="#07080b";ctx.lineWidth=3;
         ctx.strokeText(coin?.symbol||"",x+r+4,y-3);ctx.fillText(coin?.symbol||"",x+r+4,y-3);ctx.lineWidth=1;
       }
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ArrowUpRight, ChevronDown, CircleHelp, Layers3, SlidersHorizontal, X } from "lucide-react";
+import { Activity, ArrowUpRight, ChevronDown, CircleHelp, Layers3, List, Network, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
 import AssetTable from "../components/AssetTable";
 import Atlas, { shapes } from "../components/Atlas";
@@ -63,8 +63,6 @@ export default function MapView({data,panel,coins,state,update,select,close,open
         <div className="section-title filter-head"><h2><SlidersHorizontal size={16}/> Map controls</h2>
           <button className="mobile-filters icon-btn" aria-label="Toggle map controls" aria-expanded={filters} onClick={()=>setFilters(v=>!v)}><ChevronDown size={16}/></button></div>
         <div className="control-body">
-          <label className="eyebrow">HISTORY WINDOW</label>
-          <WindowPicker windows={data.meta.windows} days={panel.days} onChange={days=>{selectWindow(days);setInspect(undefined);}}/>
           <label className="eyebrow" htmlFor="color-mode">COLOR BY</label>
           <select id="color-mode" value={state.colour} onChange={e=>update({colour:e.target.value as ColorMode})}>{COLOR_MODES.map(name=><option key={name}>{name}</option>)}</select>
           <label className="eyebrow" htmlFor="category-filter">CATEGORY</label>
@@ -92,7 +90,13 @@ export default function MapView({data,panel,coins,state,update,select,close,open
       <section className="surface map-panel" aria-label="Behavioral atlas">
         <div className="map-head">
           <div><h2><span className="pulse"/> {state.list?"Asset directory":"Market constellation"}</h2><p>{filtered.length} of {panel.points.length} assets <span>·</span> {panel.days}D window</p></div>
-          {!state.list&&<button className="overlay-toggle" aria-pressed={hulls} onClick={()=>setHulls(v=>!v)}><Layers3 size={15}/> Cluster outlines</button>}
+          <div className="map-tools">
+            {!state.list&&<button className="overlay-toggle" aria-pressed={hulls} onClick={()=>setHulls(v=>!v)}><Layers3 size={15}/> Outlines</button>}
+            <div className="view-toggle" aria-label="Atlas view">
+              <button aria-pressed={!state.list} onClick={()=>update({list:false})}><Network size={14}/> Map</button>
+              <button aria-pressed={state.list} onClick={()=>update({list:true})}><List size={14}/> List</button>
+            </div>
+          </div>
         </div>
         {state.list?<AssetTable points={filtered} coins={coins} panel={panel} select={select}/>:
           <Atlas panel={panel} coins={coins} selected={point} matches={highlighted} mode={state.colour} onSelect={select} showHulls={hulls}/>}

@@ -10,6 +10,8 @@ import type { Category, CategoryKind, Coin, Panel } from "../lib/types";
 const KINDS:{key:"all"|CategoryKind;label:string}[] = [{key:"all",label:"All"},{key:"sector",label:"Sectors"},
   {key:"ecosystem",label:"Ecosystems"},{key:"backer",label:"Backers"}];
 
+const tone=(v:string)=>v==="Real sector"?"real":v==="Label only"?"label":"mixed";
+
 function CohesionBenchmark({category}:{category:Category}) {
   const [lower,upper]=category.nullInterval;
   const buffer=Math.max(.015,(Math.max(upper,category.observed)-Math.min(lower,category.observed))*.13);
@@ -41,13 +43,13 @@ export default function Labels({panel,coins,category,setCategory,onCoin,openMap}
       <p className="muted">Residual correlation lift over a market-cap-matched baseline.</p>
       {present.size>1&&<div className="segmented" role="group" aria-label="Category kind">{KINDS.filter(k=>k.key==="all"||present.has(k.key)).map(k=>
         <button key={k.key} aria-pressed={kind===k.key} onClick={()=>setKind(k.key)}>{k.label}</button>)}</div>}
-      {listed.map(cat=><button aria-pressed={cat.name===chosen.name} className="category-row" key={cat.name} onClick={()=>setCategory(cat.name)}>
+      {listed.map(cat=><button aria-pressed={cat.name===chosen.name} className={"category-row "+tone(cat.verdict)} key={cat.name} onClick={()=>setCategory(cat.name)}>
         <span><b>{cat.name}</b><small>{cat.size} assets · {cat.verdict}</small></span>
         <span className="bar"><i style={{width:`${Math.abs(cat.lift)/maxLift*100}%`}}/></span>
         <strong className="mono">{signed(cat.lift,3)}</strong>
       </button>)}
     </section>
-    <section className="surface category-detail"><div className="section-title"><h2>{chosen.name}</h2><span className="tag">{chosen.verdict}</span></div>
+    <section className="surface category-detail"><div className="section-title"><h2>{chosen.name}</h2><span className={"tag verdict "+tone(chosen.verdict)}>{chosen.verdict}</span></div>
       <div className="stat-grid"><Stat label="Cohesion lift" value={signed(chosen.lift,3)}/><Stat label="Corrected p" value={chosen.q.toFixed(3)}/>
         <Stat label="Observed correlation" value={chosen.observed.toFixed(3)}/><Stat label="Null z-score" value={chosen.z?.toFixed(2)??"—"}/>
         <Stat label="Matched baseline" value={chosen.baseline.toFixed(3)}/></div>
