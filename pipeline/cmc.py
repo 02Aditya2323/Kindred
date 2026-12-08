@@ -20,7 +20,6 @@ KEY = "/v1/key/info"
 LISTINGS = "/v3/cryptocurrency/listings/latest"
 HISTORY = "/v5/cryptocurrency/ohlcv/historical"
 CATEGORIES = "/v1/cryptocurrency/categories"
-CATEGORY = "/v1/cryptocurrency/category"
 REGIME = ["/v1/global-metrics/quotes/latest", "/v3/fear-and-greed/latest", "/v3/index/cmc100-latest"]
 
 
@@ -211,5 +210,6 @@ def ingest(limit, refresh, probe, as_of=None):
             coin["flags"].append("Suspect daily move")
     kinds = taxonomy.assign(coins, tag_sets, taxonomy.names(definitions), CATEGORY_MIN_MEMBERS, CATEGORY_MAX_TESTED)
     about = {name: text for name, text in taxonomy.descriptions(definitions).items() if name in kinds}
+    market = regime(client)  # before the receipts list, so these calls are recorded too
     return coins, prices, dict(source="cmc", asOf=end.isoformat(), exclusions=exclusions, categoryKinds=kinds, categoryInfo=about,
-                               receipts=list(client.receipts.values()), regime=regime(client))
+                               receipts=list(client.receipts.values()), regime=market)
