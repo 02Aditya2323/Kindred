@@ -27,6 +27,7 @@ flowchart LR
 | `categories.py` | Size-matched permutation test per category, Benjamini–Hochberg correction, verdicts. |
 | `validate.py` | Resample stability, split-half agreement, factor sensitivity, taxonomy agreement. |
 | `build.py` | Runs the stages per window, writes the snapshot, applies the publish gate. |
+| `evidence.py` | Writes `docs/CMC_API.md` from the snapshot's receipts. |
 
 Real data is published to `public/data` only when the longest window has resample ARI ≥ 0.40 and at least one category has significant positive lift. Otherwise it stays in `data/review/`.
 

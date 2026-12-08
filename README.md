@@ -49,8 +49,9 @@ python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 make test
 CMC_API_KEY=... .venv/bin/python -m pipeline.build --cmc --as-of YYYY-MM-DD
+.venv/bin/python -m pipeline.evidence   # regenerates docs/CMC_API.md from the receipts
 ```
 
-A run uses about 1,450 credits and reuses cached responses under `data/raw/`. Real data is published only if the 360-day window passes the stability and significance gates. See [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), [endpoint notes](docs/ENDPOINT_NOTES.md) and [tasks](docs/TASKS.md).
+A run uses about 1,450 credits and reuses cached responses under `data/raw/`. Real data is published only if the 360-day window passes the stability and significance gates. See [architecture](docs/ARCHITECTURE.md), [CMC API usage and real responses](docs/CMC_API.md), [API feedback](docs/API_FEEDBACK.md), [decisions](docs/DECISIONS.md), [submission checklist](docs/SUBMISSION.md) and [tasks](docs/TASKS.md).
 
 Historical analysis only. Not investment advice.
