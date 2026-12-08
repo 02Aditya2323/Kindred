@@ -12,6 +12,13 @@ const KINDS:{key:"all"|CategoryKind;label:string}[] = [{key:"all",label:"All"},{
 
 const tone=(v:string)=>v==="Real sector"?"real":v==="Label only"?"label":"mixed";
 
+function plain(c:Category) {
+  const times=c.baseline>0?c.observed/c.baseline:0;
+  if(c.verdict==="Real sector") return `These coins really move together: ${times>1.5?`${times.toFixed(1)}× more than`:"well above"} random groups of the same size, after removing Bitcoin.`;
+  if(c.verdict==="Label only") return "These coins move no more alike than a random pick of the same size. The label tells you nothing about price behavior.";
+  return "Some extra co-movement, but not strong or certain enough to call it a real sector.";
+}
+
 function CohesionBenchmark({category}:{category:Category}) {
   const [lower,upper]=category.nullInterval;
   const buffer=Math.max(.015,(Math.max(upper,category.observed)-Math.min(lower,category.observed))*.13);
@@ -28,7 +35,7 @@ function CohesionBenchmark({category}:{category:Category}) {
   </figure>;
 }
 
-export default function Labels({panel,coins,category,setCategory,onCoin,openMap}:{panel:Panel;coins:Map<number,Coin>;
+export default function Labels({panel,coins,info,category,setCategory,onCoin,openMap}:{panel:Panel;coins:Map<number,Coin>;info?:Record<string,string>;
   category:Category|undefined;setCategory:(name:string)=>void;onCoin:(id:number)=>void;openMap:()=>void}) {
   const [kind,setKind]=useState<"all"|CategoryKind>("all");
   const present=new Set(panel.categories.map(c=>c.kind??"sector"));
@@ -50,6 +57,12 @@ export default function Labels({panel,coins,category,setCategory,onCoin,openMap}
       </button>)}
     </section>
     <section className="surface category-detail"><div className="section-title"><h2>{chosen.name}</h2><span className={"tag verdict "+tone(chosen.verdict)}>{chosen.verdict}</span></div>
+      <div className="explain">
+        <p>{info?.[chosen.name]??`A CoinMarketCap ${chosen.kind==="backer"?"investor portfolio":chosen.kind==="ecosystem"?"chain ecosystem":"category"} with ${chosen.size} tested members.`}</p>
+        <p className={"plain "+tone(chosen.verdict)}>{plain(chosen)}</p>
+        <div className="coin-top">{[...chosen.members].map(id=>coins.get(id)).filter((c):c is Coin=>!!c).sort((a,b)=>a.rank-b.rank).slice(0,14).map(c=>
+          <button key={c.id} className="tag" onClick={()=>onCoin(c.id)}>{c.symbol}</button>)}{chosen.size>14&&<span className="tag">+{chosen.size-14}</span>}</div>
+      </div>
       <div className="stat-grid"><Stat label="Cohesion lift" value={signed(chosen.lift,3)}/><Stat label="Corrected p" value={chosen.q.toFixed(3)}/>
         <Stat label="Observed correlation" value={chosen.observed.toFixed(3)}/><Stat label="Null z-score" value={chosen.z?.toFixed(2)??"—"}/>
         <Stat label="Matched baseline" value={chosen.baseline.toFixed(3)}/></div>

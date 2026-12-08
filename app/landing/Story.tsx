@@ -175,7 +175,7 @@ export default function Story({points,groups,clusters,btc}:{points:HeroPoint[];g
     {h:`${points.length} coins, one year of prices.`,p:`Almost every line follows Bitcoin${btcMove!=null?`, which moved ${btcMove>0?"+":""}${btcMove.toFixed(0)}%`:""}. Sector tags hide in that tide.`},
     {h:"Take Bitcoin out.",p:"Kindred subtracts each coin's Bitcoin exposure. What is left is the coin's own move."},
     {h:`${clusters.length} behavior groups appear.`,p:"Coins that still move alike land close together. Nobody told the map their tags."},
-    {h:g?g.name:"Test every label.",p:g?(g.verdict==="Real sector"?`Members sit together. Lift ${g.lift>0?"+":""}${g.lift.toFixed(3)} over random groups. Real sector.`:`Members are scattered. Lift ${g.lift>0?"+":""}${g.lift.toFixed(3)}. Just a label.`):"Each CMC category against 399 random groups."},
+    {h:g?g.name:"Test every label.",p:g?(g.verdict==="Real sector"?`${g.examples}… Members sit together. Lift ${g.lift>0?"+":""}${g.lift.toFixed(3)} over random groups. Real sector.`:`${g.examples}… Members are scattered. Lift ${g.lift>0?"+":""}${g.lift.toFixed(3)}. Just a label.`):"Each CMC category against 399 random groups."},
   ];
   const cap=captions[step];
   return <div className="story" ref={wrap}>

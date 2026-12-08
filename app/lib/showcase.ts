@@ -10,10 +10,10 @@ export type HeroPoint = {x:number; y:number; color:string; r:number; label?:stri
 const STEPS = 72;
 const sample = (values:number[]) => Array.from({length:STEPS},(_,i)=>values[Math.round(i*(values.length-1)/(STEPS-1))]);
 const r3 = (n:number) => Math.round(n*1000)/1000;
-export type HeroGroup = {name:string; verdict:string; lift:number; members:number[]};
-export type VerdictRow = {name:string; kind:string; lift:number; q:number; size:number; windows:number};
+export type HeroGroup = {name:string; verdict:string; lift:number; members:number[]; examples:string};
+export type VerdictRow = {name:string; kind:string; lift:number; q:number; size:number; windows:number; examples:string};
 
-const row = (c:Category):VerdictRow => ({name:c.name, kind:c.kind??"sector", lift:c.lift, q:c.q, size:c.size, windows:c.consistentWindows.length});
+const row = (c:Category, ex:(c:Category)=>string):VerdictRow => ({name:c.name, kind:c.kind??"sector", lift:c.lift, q:c.q, size:c.size, windows:c.consistentWindows.length, examples:ex(c)});
 
 export async function showcase() {
   const snapshot = await readSnapshot();
@@ -31,6 +31,8 @@ export async function showcase() {
       raw:sample(series.series[i].map(v=>Math.log10(Math.max(v,1e-6)/100))).map(r3), own:sample(own).map(r3)};
   });
   const btc = panel.points.findIndex(p=>coins.get(p.id)?.symbol==="BTC");
+  // The best-known members, so a reader can tell what a category name means.
+  const known = (c:Category, n=3) => c.members.map(id=>coins.get(id)).filter(x=>!!x).sort((a,b)=>a!.rank-b!.rank).slice(0,n).map(x=>x!.symbol).join(", ");
   const sectors = panel.categories.filter(c=>(c.kind??"sector")==="sector");
   const real = panel.categories.filter(c=>c.verdict==="Real sector");
   const label = panel.categories.filter(c=>c.verdict==="Label only");
@@ -39,7 +41,7 @@ export async function showcase() {
   const strong = sectors.filter(c=>c.verdict==="Real sector").slice(0,3);
   const weak = famous.map(n=>panel.categories.find(c=>c.name===n&&c.verdict==="Label only")).filter((c):c is Category=>!!c).slice(0,3);
   const groups:HeroGroup[] = strong.flatMap((c,i)=>[c, weak[i]]).filter((c):c is Category=>!!c).map(c=>({
-    name:c.name, verdict:c.verdict, lift:c.lift, members:c.members.map(id=>index.get(id)).filter((i):i is number=>i!==undefined)}));
+    name:c.name, verdict:c.verdict, lift:c.lift, examples:known(c,4), members:c.members.map(id=>index.get(id)).filter((i):i is number=>i!==undefined)}));
   const ctx = {snapshot, days, residual:readResidual};
   const basket = ["ETH","SOL","LINK","AVAX"].filter(s=>snapshot.coins.some(c=>c.symbol===s));
   const examples = await Promise.all([
@@ -56,8 +58,8 @@ export async function showcase() {
     stability:panel.validation.stability, requests:snapshot.meta.receipts.length, credits,
     points, groups, btc, clusterNames:panel.clusters.map(c=>({name:c.name,color:c.color,size:c.size})),
     ticker:panel.categories.map(c=>({name:c.name,verdict:c.verdict,lift:c.lift})),
-    moveTogether:sectors.filter(c=>c.verdict==="Real sector").slice(0,6).map(row),
-    justLabels:famous.map(n=>panel.categories.find(c=>c.name===n)).filter((c):c is Category=>!!c).map(row),
+    moveTogether:sectors.filter(c=>c.verdict==="Real sector").slice(0,6).map(c=>row(c,known)),
+    justLabels:famous.map(n=>panel.categories.find(c=>c.name===n)).filter((c):c is Category=>!!c).map(c=>row(c,known)),
     examples,
   };
 }

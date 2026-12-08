@@ -91,13 +91,14 @@ const tools:Record<string,{description:string; parameters:object; run:(ctx:Conte
     },
   },
   category_verdict: {
-    description:"Test result for one CMC category: residual co-movement lift over market-cap-matched random groups, corrected p-value and verdict (Real sector, Mixed, Label only).",
+    description:"What a CMC category is (CoinMarketCap description, largest members) and its test result: residual co-movement lift over market-cap-matched random groups, corrected p-value and verdict (Real sector, Mixed, Label only).",
     parameters:{type:"object",properties:{category:{type:"string"},window:{type:"number"}},required:["category"]},
     run:(ctx,args)=>{
       const days=windowOf(ctx,args.window), panel=panelFor(ctx.snapshot,days), c=resolveCategory(panel,args.category);
       if(!c) return {data:{error:`No tested category matches "${text(args.category)}"`, tested:panel.categories.map(x=>x.name)}};
       const verdicts=Object.fromEntries(ctx.snapshot.meta.windows.map(d=>[`${d}d`,panelFor(ctx.snapshot,d).categories.find(x=>x.name===c.name)?.verdict??"not tested"]));
-      return {data:{window:days,...categorySummary(panel,c.name),verdictByWindow:verdicts}, links:[{kind:"category",name:c.name}]};
+      const members=c.members.map(id=>ctx.snapshot.coins.find(x=>x.id===id)).filter((x):x is Coin=>!!x).sort((a,b)=>a.rank-b.rank).slice(0,6).map(x=>x.symbol);
+      return {data:{window:days,...categorySummary(panel,c.name),description:ctx.snapshot.meta.categoryInfo?.[c.name]??null,largestMembers:members,verdictByWindow:verdicts}, links:[{kind:"category",name:c.name}]};
     },
   },
   rank_categories: {

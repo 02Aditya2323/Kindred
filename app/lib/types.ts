@@ -37,7 +37,7 @@ export type Regime = {fear:number|null; dominance:number|null; indexMove:number|
 
 export type Snapshot = {coins:Coin[]; panels:Record<number,Panel>; meta:{source:"demo"|"cmc"; schema?:number;
   windows:number[]; asOf:string; generatedAt?:string; seed:number; factor:string; receipts:Receipt[];
-  exclusions?:Record<string,number>; categoryKinds?:Record<string,CategoryKind>; regime?:Regime}};
+  exclusions?:Record<string,number>; categoryKinds?:Record<string,CategoryKind>; categoryInfo?:Record<string,string>; regime?:Regime}};
 
 /** Per-window series file: residual daily log returns and closes rebased to 100, both in point order. */
 export type Series = {series:number[][]; residual:number[][]};

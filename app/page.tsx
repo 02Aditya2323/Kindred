@@ -10,7 +10,7 @@ const href = (category:string) => `/explore?view=labels&category=${encodeURIComp
 
 function VerdictList({rows,tone,max}:{rows:VerdictRow[];tone:"real"|"label";max:number}) {
   return <ol className={`verdict-list ${tone}`}>{rows.map(r=><li key={r.name}><Link href={href(r.name)}>
-    <span className="verdict-name"><b>{r.name}</b><small>{r.size} assets · same verdict in {r.windows} of 4 windows</small></span>
+    <span className="verdict-name"><b>{r.name}</b><small>{r.examples}{r.size>3?` +${r.size-3} more`:""} · {r.windows} of 4 windows</small></span>
     <span className="verdict-bar"><i style={{width:`${Math.max(2,Math.abs(r.lift)/max*100)}%`}}/></span>
     <span className="verdict-num">{lift(r.lift)}</span>
   </Link></li>)}</ol>;

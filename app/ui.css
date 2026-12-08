@@ -406,3 +406,8 @@ footer span:first-child{display:flex;align-items:center;gap:7px;color:var(--ink-
 @supports (animation-timeline:view()){
   .band-head,.verdict-card,.steps li,.feature,.ask-demo article,.proof-grid div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
 }
+.explain{margin:12px 0 4px;padding:14px 16px;border-radius:var(--radius-s);background:var(--sunken);border:1px solid var(--border)}
+.explain p{color:var(--ink-2);font-size:13px}
+.explain .plain{margin-top:8px;font-weight:550}
+.explain .plain.real{color:var(--lime)}.explain .plain.label{color:var(--coral)}.explain .plain.mixed{color:var(--sky)}
+.explain .coin-top{margin-bottom:0}
