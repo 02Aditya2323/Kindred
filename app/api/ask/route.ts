@@ -1,4 +1,5 @@
 import { keywordAnswer, runTool, toolSpecs, type Context } from "../../lib/query";
+import { sameOrigin } from "../../lib/origin";
 import { readResidual, readSnapshot } from "../../lib/server";
 import type { AskLink, AskReply, ToolTrace } from "../../lib/types";
 
@@ -70,8 +71,7 @@ function dedupe(links:AskLink[]) {
 }
 
 export async function POST(request:Request) {
-  const origin=request.headers.get("origin");
-  if(origin&&origin!==new URL(request.url).origin) return Response.json({message:"Cross-origin requests are not allowed."},{status:403});
+  if(!sameOrigin(request)) return Response.json({message:"Cross-origin requests are not allowed."},{status:403});
   let body:{question?:unknown;days?:unknown;history?:unknown};
   try{body=await request.json();}catch{return Response.json({message:"Invalid JSON"},{status:400});}
   const question=typeof body.question==="string"?body.question.trim().slice(0,500):"";

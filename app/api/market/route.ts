@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { sameOrigin } from "../../lib/origin";
 import type { Live, Receipt } from "../../lib/types";
 
 type Quote = {symbol?:string; id?:number; percent_change_24h?:number};
@@ -61,8 +62,7 @@ async function update(key:string):Promise<Live> {
 
 export async function POST(request:Request) {
   const key=process.env.CMC_API_KEY;
-  const origin=request.headers.get("origin");
-  if(origin && origin!==new URL(request.url).origin) return Response.json({message:"Cross-origin refresh unavailable."},{status:403});
+  if(!sameOrigin(request)) return Response.json({message:"Cross-origin refresh unavailable."},{status:403});
   if(!key) return Response.json({message:"Live data requires a server-side CMC API key.",receipts:[]},{status:503});
   if(!inFlight && Date.now()<validUntil) {
     return cache?Response.json(cache):Response.json({message:lastFailure,receipts},{status:503});
