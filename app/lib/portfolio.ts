@@ -29,3 +29,32 @@ export function effectiveRank(input:number[][]) {
     return sum+(share>0?share*Math.log(share):0);
   },0)):0;
 }
+
+export type Holding = {id:number; weight:number};
+
+/**
+ * Exposure of a weighted basket: share per cluster, effective independent bets from the
+ * residual covariance, and the most overlapping pairs. Weights are normalised; repeats are merged.
+ */
+export function analyse(panel:{points:{id:number;cluster:number}[];clusters:{id:number}[]},
+  residual:number[][]|undefined, input:Holding[]) {
+  const merged=new Map<number,number>();
+  for(const h of input) if(h.id && h.weight>0) merged.set(h.id,(merged.get(h.id)||0)+h.weight);
+  const total=[...merged.values()].reduce((a,b)=>a+b,0);
+  const index=new Map(panel.points.map((p,i)=>[p.id,i]));
+  const holdings=[...merged].filter(([id])=>index.has(id)).map(([id,w])=>({id,w:w/total,index:index.get(id)!}));
+  const exposure=panel.clusters.map(cluster=>holdings.reduce((sum,h)=>sum+(panel.points[h.index].cluster===cluster.id?h.w:0),0));
+  if(!residual) return {holdings,exposure,bets:null,pairs:[]};
+  const covariance=holdings.map(a=>holdings.map(b=>{
+    const x=residual[a.index], y=residual[b.index];
+    let sum=0;
+    for(let i=0;i<x.length;i++) sum+=x[i]*y[i];
+    return sum/Math.max(1,x.length-1);
+  }));
+  const bets=holdings.length?effectiveRank(covariance.map((row,i)=>row.map((c,j)=>c*holdings[i].w*holdings[j].w))):null;
+  const pairs=holdings.flatMap((a,i)=>holdings.slice(i+1).map((b,offset)=>{
+    const j=i+offset+1, scale=Math.sqrt(covariance[i][i]*covariance[j][j]);
+    return {a:a.id,b:b.id,corr:scale>0?covariance[i][j]/scale:0};
+  })).sort((a,b)=>b.corr-a.corr);
+  return {holdings,exposure,bets,pairs};
+}

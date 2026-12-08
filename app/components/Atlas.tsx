@@ -2,7 +2,8 @@
 
 import { LocateFixed, Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Coin, money, Panel, Point, signed } from "./model";
+import { money, signed } from "../lib/format";
+import type { Coin, Panel, Point } from "../lib/types";
 
 export const shapes = ["●", "◆", "▲", "■", "✦", "⬢", "✚", "◉"];
 

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Live, Receipt } from "../../model";
+import type { Live, Receipt } from "../../lib/types";
 
 type Quote = {symbol?:string; id?:number; percent_change_24h?:number};
 const TTL=600_000;
