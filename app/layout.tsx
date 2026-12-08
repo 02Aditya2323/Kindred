@@ -4,8 +4,8 @@ import "@fontsource-variable/space-grotesk";
 import "./ui.css";
 
 export const metadata: Metadata = {
-  title: "Kindred · Market Structure Atlas",
-  description: "A behavioral atlas for exploring which crypto assets move together.",
+  title: "Kindred · Do crypto sectors really move together?",
+  description: "Kindred tests every CoinMarketCap category against random groups of the same size, after removing the Bitcoin factor.",
 };
 
 export default function Layout({children}: Readonly<{children: React.ReactNode}>) {
