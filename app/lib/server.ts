@@ -19,3 +19,4 @@ function read<T>(file:string):Promise<T> {
 
 export const readSnapshot = () => read<Snapshot>(`${snapshotSource()}.json`);
 export const readResidual = (days:number) => read<Series>(`${snapshotSource()}-${days}.json`).then(s=>s.residual, ()=>undefined);
+export const readSeries = (days:number) => read<Series>(`${snapshotSource()}-${days}.json`);
