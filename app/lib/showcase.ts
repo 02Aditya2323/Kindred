@@ -50,12 +50,15 @@ export async function showcase() {
     "What behaves like DOGE?",
   ].map(async q=>({question:q, ...(await keywordAnswer(ctx,q))})));
   const credits = snapshot.meta.receipts.reduce((s,r)=>s+(r.credits??0),0);
+  const endpoints = Object.entries(snapshot.meta.receipts.reduce<Record<string,{calls:number;credits:number}>>((acc,r)=>{
+    const e = acc[r.endpoint] ??= {calls:0, credits:0}; e.calls++; e.credits += r.credits??0; return acc;}, {}))
+    .map(([path,e])=>({path,...e})).sort((a,b)=>b.calls-a.calls);
   const excluded = Object.values(snapshot.meta.exclusions??{}).reduce((a,b)=>a+b,0);
   return {
     source:snapshot.meta.source, asOf:snapshot.meta.asOf, days, windows:snapshot.meta.windows,
     assets:snapshot.coins.length, excluded, tested:panel.categories.length, real:real.length, labelOnly:label.length,
     mixed:panel.categories.length-real.length-label.length, clusters:panel.clusters.length,
-    stability:panel.validation.stability, requests:snapshot.meta.receipts.length, credits,
+    stability:panel.validation.stability, requests:snapshot.meta.receipts.length, credits, endpoints,
     points, groups, btc, clusterNames:panel.clusters.map(c=>({name:c.name,color:c.color,size:c.size})),
     ticker:panel.categories.map(c=>({name:c.name,verdict:c.verdict,lift:c.lift})),
     moveTogether:sectors.filter(c=>c.verdict==="Real sector").slice(0,6).map(c=>row(c,known)),

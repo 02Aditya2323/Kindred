@@ -97,6 +97,9 @@ export default async function Landing() {
         <div><dt>Cluster stability</dt><dd><CountUp value={s.stability} digits={2}/></dd><small>Resample agreement, {s.days}D</small></div>
         <div><dt>Random groups per test</dt><dd>399</dd><small>Matched on market-cap mix</small></div>
       </dl>
+      <div className="endpoints"><span className="eyebrow">POWERED BY THE COINMARKETCAP API</span>
+        <ul>{s.endpoints.map(e=><li key={e.path}><code>{e.path}</code><small>{e.calls} call{e.calls>1?"s":""} · {e.credits} cr</small></li>)}
+          <li className="live"><code>/v1/key/info</code><small>live credit guard</small></li></ul></div>
       <div className="hero-cta"><Link href="/explore?view=receipts" className="ghost"><FileCheck2 size={15}/> Inspect receipts</Link><Link href="/explore?view=method" className="ghost">Read the method</Link></div>
     </section>
 
