@@ -40,3 +40,9 @@ test("keyword router handles assets, categories and advice requests", async () =
   assert.match((await keywordAnswer(ctx, "Is Memes a real sector?")).answer, /Memes/);
   assert.match((await keywordAnswer(ctx, "should I buy ETH")).answer, /does not recommend/);
 });
+
+test("category verdict carries largest members", async () => {
+  const {data} = await runTool(ctx, "category_verdict", {category: "Memes"});
+  assert.ok(Array.isArray(data.largestMembers) && data.largestMembers.length > 0);
+  assert.ok("description" in data);
+});

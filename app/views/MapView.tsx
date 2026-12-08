@@ -5,7 +5,7 @@ import { useState } from "react";
 import AssetTable from "../components/AssetTable";
 import Atlas, { shapes } from "../components/Atlas";
 import CoinDrawer from "../components/CoinDrawer";
-import { Stat, WindowPicker } from "../components/common";
+import { Stat } from "../components/common";
 import { money, percent, signed } from "../lib/format";
 import { COLOR_MODES, type ColorMode, type ExplorerState } from "../lib/state";
 import type { Coin, Panel, Point, Snapshot } from "../lib/types";
@@ -43,9 +43,9 @@ export function filterPoints(panel:Panel, coins:Map<number,Coin>, state:Explorer
   });
 }
 
-export default function MapView({data,panel,coins,state,update,select,close,openCategory,selectWindow}:{
+export default function MapView({data,panel,coins,state,update,select,close,openCategory}:{
   data:Snapshot; panel:Panel; coins:Map<number,Coin>; state:ExplorerState; update:(patch:Partial<ExplorerState>)=>void;
-  select:(id:number)=>void; close:()=>void; openCategory:(name:string)=>void; selectWindow:(days:number)=>void;
+  select:(id:number)=>void; close:()=>void; openCategory:(name:string)=>void;
 }) {
   const [hulls,setHulls]=useState(true);
   const [filters,setFilters]=useState(false);

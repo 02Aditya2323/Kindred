@@ -17,4 +17,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: npm test
+      - run: npm run typecheck
       - run: npm run build

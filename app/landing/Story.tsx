@@ -14,7 +14,7 @@ const STEPS = [
   {key:"test", title:"Test the labels", ms:0},
 ] as const;
 const GROUP_MS = 3600;
-const START = STEPS.reduce<number[]>((acc,s,i)=>[...acc,(acc[i-1]??0)+(i?STEPS[i-1].ms:0)],[]);
+const START = STEPS.reduce<number[]>((acc,_,i)=>[...acc,(acc[i-1]??0)+(i?STEPS[i-1].ms:0)],[]);
 const ease = (t:number) => t<=0?0:t>=1?1:1-Math.pow(1-t,3);
 const clamp = (t:number) => Math.max(0,Math.min(1,t));
 const mix = (a:number,b:number,t:number) => a+(b-a)*t;

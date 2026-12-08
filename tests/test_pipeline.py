@@ -43,3 +43,15 @@ def test_selected_partition_has_no_tiny_clusters():
     best, candidates = select(inputs["z"], inputs["distance"])
     assert np.bincount(best["labels"]).min() >= 5
     assert candidates
+
+
+def test_category_descriptions_skip_blank_text():
+    about = taxonomy.descriptions([{"name": "Memes", "description": " Meme coins. "}, {"name": "X", "description": ""},
+                                   {"name": "Y"}])
+    assert about == {"Memes": "Meme coins."}
+
+
+def test_evidence_curl_never_contains_a_key():
+    from pipeline.evidence import curl
+    line = curl("/v5/cryptocurrency/ohlcv/historical", {"id": 1, "count": 365})
+    assert "$CMC_API_KEY" in line and "count=365" in line

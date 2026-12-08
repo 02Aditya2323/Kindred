@@ -131,7 +131,7 @@ export default function Kindred({source}:{source:"demo"|"cmc"}) {
           : market.message&&<div className="source-note" role="status"><FlaskConical size={15}/><p><b>Snapshot mode</b> · {market.message}</p></div>}
         {panel.validation.stability<0.6&&(state.view==="map"||state.view==="portfolio")&&<div className="source-note warn" role="note"><FlaskConical size={15}/><p><b>{panel.days}-day clusters are less stable</b> · resample agreement {panel.validation.stability.toFixed(2)}. Category verdicts and peers stay reliable. The 360-day view is the steadiest.</p></div>}
         {state.view==="map"&&<MapView data={data} panel={panel} coins={coins} state={state} update={update} select={select}
-          close={close} openCategory={openCategory} selectWindow={selectWindow}/>}
+          close={close} openCategory={openCategory}/>}
         {state.view==="labels"&&<Labels panel={panel} coins={coins} info={data.meta.categoryInfo} category={activeCategory} setCategory={name=>update({category:name})} onCoin={select}
           openMap={()=>update({category:activeCategory?.name||panel.categories[0]?.name||"",cluster:undefined,size:"all",move:"all",view:"map"})}/>}
         {state.view==="portfolio"&&<Portfolio key={panel.days} panel={panel} coins={coins} source={data.meta.source} select={select}/>}
