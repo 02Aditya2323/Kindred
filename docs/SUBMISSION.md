@@ -7,7 +7,7 @@
 | Requirement | Where it is |
 | --- | --- |
 | Public GitHub repository | This repo (make it public before submitting) |
-| Working demo, deployed link or screen recording | Deployed URL and demo video (add links here) |
+| Working demo, deployed link or screen recording | [Live app](https://kindred-production-c67141e4.up.railway.app) · [Demo video](https://youtu.be/SUDyjxqtJrE) |
 | X post with DoraHacks link, video and `#BuildwithCMC` | Post URL (add here) |
 | CMC API endpoints named explicitly | [CMC_API.md](CMC_API.md) endpoint table; landing page "Powered by the CoinMarketCap API" strip; app Receipts tab |
 | Visible evidence of a real API call: code and response | [CMC_API.md](CMC_API.md) has the exact `curl` and real response for each endpoint. Code: `pipeline/cmc.py` (`Client.get`, `history`, `ingest`, `regime`) and `app/api/market/route.ts`. The app's Receipts tab shows all 387 recorded calls, plus live calls made during the demo. |

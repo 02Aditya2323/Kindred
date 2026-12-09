@@ -11,7 +11,7 @@
 
 <p align="center">
   <b>Track:</b> Data and Visualisation · <b>Built with:</b> CoinMarketCap Pro API · <b>#BuildwithCMC</b><br>
-  <a href="#demo">Demo video</a> · <a href="#the-finding">The finding</a> · <a href="#who-it-is-for">Who it is for</a> · <a href="#how-it-works">How it works</a> · <a href="#how-kindred-uses-the-coinmarketcap-api">CMC API</a> · <a href="#architecture">Architecture</a> · <a href="#run-it">Run it</a>
+  <a href="https://youtu.be/SUDyjxqtJrE"><b>▶ Demo video</b></a> · <a href="https://kindred-production-c67141e4.up.railway.app"><b>Live app</b></a> · <a href="#the-finding">The finding</a> · <a href="#who-it-is-for">Who it is for</a> · <a href="#how-it-works">How it works</a> · <a href="#how-kindred-uses-the-coinmarketcap-api">CMC API</a> · <a href="#architecture">Architecture</a> · <a href="#run-it">Run it</a>
 </p>
 
 ---
@@ -78,7 +78,9 @@ Plus live market context (Fear & Greed, BTC dominance, CMC100), four history win
 
 ## Demo
 
-**Demo video (2:40):** _link to be added_ · **Live app:** _link to be added_
+**Demo video (2:40):** [youtu.be/SUDyjxqtJrE](https://youtu.be/SUDyjxqtJrE) · **Live app:** [kindred-production-c67141e4.up.railway.app](https://kindred-production-c67141e4.up.railway.app)
+
+[![Watch the Kindred demo](https://img.youtube.com/vi/SUDyjxqtJrE/maxresdefault.jpg)](https://youtu.be/SUDyjxqtJrE)
 
 ## How it works
 
@@ -129,15 +131,15 @@ Real data is only published if the 360-day window passes a stability gate (ARI �
 
 Kindred uses CMC's **taxonomy as the hypothesis and CMC's price history as the test**. Seven endpoints:
 
-| Endpoint | What Kindred uses it for | Calls | Credits | Live in app |
-| --- | --- | --- | --- | --- |
-| `/v5/cryptocurrency/ohlcv/historical` | 365 daily closes per coin, the input to every statistic | 382 | 1,447 | no |
-| `/v3/cryptocurrency/listings/latest` | Ranked universe: price, market cap, volume, 24h move, tags | 1 | 2 | yes |
-| `/v1/cryptocurrency/categories` | Category names and the descriptions shown in the app | 1 | 1 | no |
-| `/v1/global-metrics/quotes/latest` | BTC dominance | 1 | 1 | yes |
-| `/v3/fear-and-greed/latest` | Fear & Greed index | 1 | 1 | yes |
-| `/v3/index/cmc100-latest` | CMC100 24h move | 1 | 1 | yes |
-| `/v1/key/info` | Plan and credits left; the credit guard keeps 20% of the plan untouched | live | 0 | yes |
+| Endpoint | What Kindred uses it for | Calls | Credits |
+| --- | --- | --- | --- |
+| `/v5/cryptocurrency/ohlcv/historical` | 365 daily closes per coin, the input to every statistic | 382 | 1,447 |
+| `/v3/cryptocurrency/listings/latest` | Ranked universe: price, market cap, volume, 24h move, tags | 1 | 2 |
+| `/v1/cryptocurrency/categories` | Category names and the descriptions shown in the app | 1 | 1 |
+| `/v1/global-metrics/quotes/latest` | BTC dominance | 1 | 1 |
+| `/v3/fear-and-greed/latest` | Fear & Greed index | 1 | 1 |
+| `/v3/index/cmc100-latest` | CMC100 24h move | 1 | 1 |
+| `/v1/key/info` | Plan and credits left; the credit guard keeps 20% of the plan untouched | live | 0 |
 
 **387 recorded calls, 1,453 credits, all HTTP 200.** Every call is stored as a receipt in the snapshot and browsable in the app's Receipts tab.
 
