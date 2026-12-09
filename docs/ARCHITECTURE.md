@@ -43,3 +43,5 @@ Real data is published to `public/data` only when the longest window has resampl
 | `app/api/ask` | Tool-calling loop (max 4 rounds) with model fallback, then keyword fallback. |
 | `app/api/market` | Live 24h moves and regime from CMC, cached for 10 minutes. |
 | `app/components`, `app/views` | UI. |
+
+The full method, with every formula and threshold, is in [METHOD.md](METHOD.md).
